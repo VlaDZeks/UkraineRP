@@ -3,46 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LviviRP | Emergency Hamburg</title>
+  <title>UkraineRP | Офіційний сайт</title>
+  <meta name="description" content="Офіційний сайт UkraineRP — правила, новини, гравці та події серверу.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    /* Загальні стилі */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background-color: #1e1e1e;
-      font-family: Arial, sans-serif;
-      color: white;
+      background: radial-gradient(circle at top, #2b145f 0%, #151526 45%, #0e0e18 100%);
+      font-family: "Montserrat", Arial, sans-serif;
+      color: #f6f6ff;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     .navbar {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding: 15px 30px;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(13, 13, 24, 0.88);
       backdrop-filter: blur(10px);
       position: fixed;
       top: 0;
       width: 100%;
       z-index: 100;
-      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
     }
 
     .navbar .logo {
       font-size: 24px;
       font-weight: bold;
-      color: #fff;
-      text-shadow: 0px 0px 10px #ff00ff;
+      color: #fdf2ff;
+      text-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+      letter-spacing: 1px;
     }
 
-    .menu {
-      display: flex;
-      gap: 15px;
+    .menu { display: flex; gap: 15px; }
+
+    .mobile-menu-btn {
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      background: rgba(123, 62, 242, 0.3);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 18px;
+      cursor: pointer;
     }
 
     .menu a {
@@ -54,20 +64,15 @@
       cursor: pointer;
     }
 
-    .menu a:hover {
-      background: #800080;
-      color: #fff;
-      text-shadow: 0 0 10px #fff;
-    }
+    .menu a:hover { background: #7b3ef2; color: #fff; text-shadow: 0 0 10px #fff; }
 
-    /* Панель з іконками */
     .panel {
       position: fixed;
       top: 0;
       left: -300px;
       width: 250px;
       height: 100%;
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(12, 12, 26, 0.95);
       padding: 20px;
       box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
       display: flex;
@@ -89,16 +94,13 @@
       transition: 0.3s;
     }
 
-    .panel a:hover {
-      background: #800080;
-      text-shadow: 0 0 10px #fff;
-    }
+    .panel a:hover { background: #7b3ef2; text-shadow: 0 0 10px #fff; }
 
     .panel-button {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #800080;
+      background: #7b3ef2;
       color: white;
       font-size: 24px;
       padding: 10px 15px;
@@ -110,29 +112,22 @@
       transition: 0.3s;
     }
 
-    .panel-button:hover {
-      background: #6a0dad;
-    }
+    .panel-button:hover { background: #5b2bbd; }
+    .panel.open { left: 0; }
 
-    /* Анімація відкриття панелі */
-    .panel.open {
-      left: 0;
-    }
-
-    /* Пошукова панель */
     .search-bar {
       position: fixed;
-      top: 80px; /* відстань від верхньої панелі */
+      top: 80px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(17, 17, 32, 0.8);
       color: white;
       padding: 5px 10px;
-      border: 2px solid #800080;
+      border: 2px solid #7b3ef2;
       border-radius: 5px;
       font-size: 16px;
       z-index: 500;
-      width: 300px;
+      width: 320px;
     }
 
     .search-bar input {
@@ -145,58 +140,209 @@
       outline: none;
     }
 
-    /* Стилі для секцій */
     .content-section {
       display: none;
       padding: 60px 20px;
       text-align: center;
       width: 80%;
       margin: 0 auto;
-      margin-top: 150px; /* Відстань до пошукової панелі */
+      margin-top: 150px;
     }
 
-    .content-section.active {
-      display: block;
+    .content-section.active { display: block; }
+
+    .hero {
+      text-align: left;
+      padding: 80px 30px 50px;
+      background: linear-gradient(120deg, rgba(123, 62, 242, 0.35), rgba(19, 12, 46, 0.05));
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      display: grid;
+      gap: 30px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      align-items: center;
     }
 
-    /* Стилі для новин та промокодів на головній */
+    .hero h1 { font-size: 36px; margin-bottom: 15px; line-height: 1.2; }
+    .hero p { font-size: 18px; color: #d7d7ff; margin-bottom: 25px; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 15px; }
+
+    .cta {
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      background: #7b3ef2;
+      box-shadow: 0 12px 24px rgba(123, 62, 242, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta.secondary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: none;
+    }
+
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(123, 62, 242, 0.45); }
+
+    .hero-stats { display: grid; gap: 15px; }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat strong { font-size: 24px; display: block; color: #fff; }
+
     .main-content {
       display: flex;
       justify-content: space-between;
       margin-top: 20px;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .news-section {
-      width: 45%;
+    .news-section { flex: 1 1 320px; }
+
+    .promo-codes,
+    .news,
+    .card,
+    .faq-item {
+      background-color: rgba(35, 35, 58, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
     }
 
-    .promo-codes {
-      width: 45%;
-      background-color: #333;
-      padding: 20px;
-      border-radius: 5px;
-      text-align: center;
-    }
+    .promo-codes { flex: 1 1 320px; padding: 20px; border-radius: 12px; text-align: center; }
+    .news { padding: 20px; border-radius: 12px; margin-top: 20px; text-align: left; }
+    .news h3 { font-size: 20px; color: #caa4ff; margin-bottom: 10px; }
 
-    .news {
-      background-color: #333;
-      padding: 20px;
-      border-radius: 5px;
+    .status-bar {
       margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(10, 155, 90, 0.15);
+      border: 1px solid rgba(83, 244, 168, 0.25);
+      color: #bcffe0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(83, 244, 168, 0.15);
+      border: 1px solid rgba(83, 244, 168, 0.4);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #53f4a8;
+      box-shadow: 0 0 8px #53f4a8;
+    }
+
+    .section-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      margin-top: 25px;
       text-align: left;
     }
 
-    .news h3 {
-      font-size: 20px;
-      color: #ff00ff;
-      margin-bottom: 10px;
+    .card { padding: 20px; border-radius: 16px; }
+    .card h4 { margin-bottom: 10px; color: #f3d7ff; }
+
+    .faq-list {
+      margin-top: 24px;
+      text-align: left;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item { border-radius: 12px; padding: 14px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; color: #f6e5ff; }
+    .faq-item p { margin-top: 10px; color: #dadcf8; }
+
+    .footer {
+      margin: 80px auto 40px;
+      text-align: center;
+      color: #a7a7c8;
+      font-size: 14px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 90px;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      background: #7b3ef2;
+      color: white;
+      font-size: 18px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 260;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .highlight { background: rgba(255, 213, 79, 0.35); border-radius: 4px; padding: 0 2px; }
+
+    @media (max-width: 900px) {
+      .mobile-menu-btn { display: inline-flex; }
+
+      .menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: rgba(13, 13, 24, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 10px;
+        flex-direction: column;
+        min-width: 230px;
+      }
+
+      .menu.open { display: flex; }
+      .search-bar { width: 85%; }
+      .content-section { width: 90%; }
     }
   </style>
 </head>
 <body>
   <div class="navbar">
     <div class="logo">UkraineRP</div>
-    <div class="menu">
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Відкрити меню">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="menu" id="topMenu">
       <a href="#" onclick="showSection('home')"><i class="fa-solid fa-house"></i> Головна</a>
       <a href="#" onclick="showSection('rules')"><i class="fa-solid fa-book"></i> Правила серверу</a>
       <a href="#" onclick="showSection('players')"><i class="fa-solid fa-user"></i> Гравці серверу</a>
@@ -204,61 +350,116 @@
     </div>
   </div>
 
-  <!-- Панель -->
   <button class="panel-button" onclick="togglePanel()">
     <i class="fa-solid fa-bars"></i>
   </button>
   <div class="panel" id="sidePanel">
-    <a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i> Ютуб</a>
-    <a href="https://discord.com" target="_blank"><i class="fa-brands fa-discord"></i> Дискорд</a>
-    <a href="https://telegram.org" target="_blank"><i class="fa-brands fa-telegram"></i> Телеграм</a>
-    <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i> Інстаграм</a>
+    <a href="https://youtube.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-youtube"></i> Ютуб</a>
+    <a href="https://discord.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-discord"></i> Дискорд</a>
+    <a href="https://telegram.org" target="_blank" rel="noreferrer"><i class="fa-brands fa-telegram"></i> Телеграм</a>
+    <a href="https://instagram.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-instagram"></i> Інстаграм</a>
   </div>
 
-  <!-- Пошукова панель -->
   <div class="search-bar" id="searchBar">
-    <input type="text" id="searchInput" onkeyup="searchContent()" placeholder="Пошук...">
+    <input type="text" id="searchInput" onkeyup="searchContent()" placeholder="Пошук по активній секції...">
   </div>
 
-  <!-- Контент секцій -->
   <div class="content-section" id="homeSection">
-    <h2>Вітаємо на Головній сторінці!</h2>
+    <div class="hero">
+      <div>
+        <h1>UkraineRP — живий мегаполіс, де кожен має свою історію.</h1>
+        <p>Заходь у світ рольової гри з сучасними професіями, атмосферними подіями та дружньою спільнотою.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#" onclick="showSection('rules')">Переглянути правила</a>
+          <a class="cta secondary" href="https://discord.com" target="_blank" rel="noreferrer">Приєднатися до Discord</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>1200+</strong> Активних гравців щотижня</div>
+        <div class="stat"><strong>45+</strong> Унікальних професій</div>
+        <div class="stat"><strong>24/7</strong> Події, місії та новини</div>
+      </div>
+    </div>
+
     <div class="main-content">
       <div class="news-section">
         <div class="news">
-          <h3>Новина 1: Оновлення сервера</h3>
-          <p>Ми провели оновлення сервера! Тепер доступно більше функцій для всіх гравців.</p>
+          <h3>Новина 1: Велике оновлення економіки</h3>
+          <p>Запускаємо нову систему бізнесів та банків. Тепер легше відкривати власні справи та вести фінанси.</p>
         </div>
         <div class="news">
-          <h3>Новина 2: Подія у місті</h3>
-          <p>Не пропустіть нові події на сервері цього тижня! Буде цікаво!</p>
+          <h3>Новина 2: Фестиваль міських служб</h3>
+          <p>Цими вихідними — публічні тренування поліції, медиків і ДСНС з подарунками для учасників.</p>
         </div>
       </div>
       <div class="promo-codes">
-        <h3>Пропозиції та промокоди</h3>
-        <p>Залишайтеся з нами та отримуйте промокоди для нових можливостей на сервері!</p>
+        <h3>Промокоди для новачків</h3>
+        <p>Почни гру з бонусами: отримай стартовий пакет, транспорт та VIP-доступ на 3 дні.</p>
+        <p><strong>Код:</strong> <span id="promoCodeText">START-URP-2024</span></p>
+        <a class="cta" href="#" onclick="copyPromoCode(event)">Скопіювати код</a>
       </div>
+    </div>
+
+    <div class="status-bar">
+      <span class="status-pill"><span class="status-dot"></span>Сервер онлайн</span>
+      <span id="onlineCount">Онлайн: 0 гравців</span>
+      <span id="utcTime">UTC: --:--:--</span>
+    </div>
+
+    <div class="section-grid">
+      <div class="card"><h4>Рольові фракції</h4><p>Вступай у поліцію, медицину, СБУ чи цивільні фракції та впливай на життя міста.</p></div>
+      <div class="card"><h4>Мапа міста</h4><p>Відкривай нові райони, квартири, автосалони та унікальні локації для RP-сцен.</p></div>
+      <div class="card"><h4>Сезонні івенти</h4><p>Щомісяця нові активності, турніри та нагороди для найактивніших гравців.</p></div>
     </div>
   </div>
 
-  <!-- Інші секції -->
   <div class="content-section" id="rulesSection">
     <h2><i class="fa-solid fa-book"></i> Правила серверу</h2>
-    <p>1. Правило 1: Повага до інших гравців.</p>
-    <p>2. Правило 2: Заборона на читерство.</p>
-    <p>3. Правило 3: Поважати адміністрацію.</p>
+    <div class="section-grid">
+      <div class="card"><h4>Повага і спільнота</h4><p>Спілкуйся ввічливо, не використовуй образи та токсичність.</p></div>
+      <div class="card"><h4>Чесна гра</h4><p>Заборонені будь-які чіти, баги та сторонні програми.</p></div>
+      <div class="card"><h4>Рольова гра</h4><p>Дотримуйся RP-логіки, розвивай історію персонажа та поважай сюжет інших.</p></div>
+    </div>
   </div>
 
   <div class="content-section" id="playersSection">
     <h2><i class="fa-solid fa-user"></i> Гравці серверу</h2>
-    <p>Гравець 1: Активно грає та допомагає новачкам.</p>
+    <div class="section-grid">
+      <div class="card"><h4>Андрій "Pilot"</h4><p>Експерт з авіаційних місій, проводить навчання для новачків.</p></div>
+      <div class="card"><h4>Марія "Medic"</h4><p>Координує медичні евакуації та допомагає на спільних івентах.</p></div>
+      <div class="card"><h4>Сергій "Chief"</h4><p>Організовує рейди та слідкує за порядком у місті.</p></div>
+    </div>
   </div>
 
   <div class="content-section" id="trafficSection">
     <h2><i class="fa-solid fa-road"></i> Правила дорожнього руху</h2>
-    <p>1. Правило 1: Не порушувати світлофор.</p>
-    <p>2. Правило 2: Першочерговість для пішоходів.</p>
+    <div class="section-grid">
+      <div class="card"><h4>Сигнали та швидкість</h4><p>Дотримуйся світлофорів, швидкісних обмежень та правил парковки.</p></div>
+      <div class="card"><h4>Пішоходи</h4><p>Поступайся на переходах та знижуй швидкість біля громадських місць.</p></div>
+      <div class="card"><h4>Спецтранспорт</h4><p>Надавай пріоритет швидкій, поліції та ДСНС під час викликів.</p></div>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Що робити, якщо мене зупинила поліція?</summary>
+        <p>Зупинись, не виходь з ролі та виконуй базові вимоги офіцера згідно RP-сценарію.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Як отримати водійські права?</summary>
+        <p>Пройди навчання в автошколі, здай теорію та практику, після чого отримай документ.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Куди звертатися при конфлікті?</summary>
+        <p>Створи звернення в Discord у каналі підтримки та додай докази.</p>
+      </details>
+    </div>
   </div>
+
+  <div class="footer">UkraineRP © 2024 • Всі права захищені • Підтримка: support@ukrainerp.ua</div>
+
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Повернутися нагору">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
   <script>
     let panelOpen = false;
@@ -273,25 +474,94 @@
       }
     }
 
+    function toggleMobileMenu() {
+      document.getElementById("topMenu").classList.toggle("open");
+    }
+
     function showSection(section) {
       const sections = document.querySelectorAll(".content-section");
       sections.forEach((sec) => sec.classList.remove("active"));
       document.getElementById(section + "Section").classList.add("active");
+      document.getElementById("topMenu").classList.remove("open");
+      document.getElementById("searchInput").value = "";
+      clearSearchHighlights();
     }
 
-    function searchContent() {
-      const input = document.getElementById("searchInput").value.toLowerCase();
-      const sections = document.querySelectorAll(".content-section.active p");
-
-      sections.forEach((para) => {
-        const paraText = para.innerText.toLowerCase();
-        if (paraText.includes(input)) {
-          para.style.display = "block";
-        } else {
-          para.style.display = "none";
+    function clearSearchHighlights() {
+      const activeSection = document.querySelector(".content-section.active");
+      if (!activeSection) return;
+      const blocks = activeSection.querySelectorAll("p, h3, h4");
+      blocks.forEach((block) => {
+        if (block.dataset.originalText) {
+          block.innerHTML = block.dataset.originalText;
+          block.style.display = "";
         }
       });
     }
+
+    function searchContent() {
+      const input = document.getElementById("searchInput").value.toLowerCase().trim();
+      const activeSection = document.querySelector(".content-section.active");
+      if (!activeSection) return;
+
+      const blocks = activeSection.querySelectorAll("p, h3, h4");
+      blocks.forEach((block) => {
+        const original = block.dataset.originalText || block.textContent;
+        block.dataset.originalText = original;
+        const lowerText = original.toLowerCase();
+
+        if (!input) {
+          block.innerHTML = original;
+          block.style.display = "";
+          return;
+        }
+
+        if (lowerText.includes(input)) {
+          const safe = input.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const regex = new RegExp(`(${safe})`, "ig");
+          block.innerHTML = original.replace(regex, '<span class="highlight">$1</span>');
+          block.style.display = "";
+        } else if (block.tagName === "P") {
+          block.style.display = "none";
+        }
+      });
+    }
+
+    async function copyPromoCode(event) {
+      event.preventDefault();
+      const promoCode = document.getElementById("promoCodeText").innerText.trim();
+      try {
+        await navigator.clipboard.writeText(promoCode);
+        alert("Промокод скопійовано: " + promoCode);
+      } catch (err) {
+        alert("Не вдалося скопіювати код. Скопіюй вручну: " + promoCode);
+      }
+    }
+
+    function updateStatus() {
+      const count = 850 + Math.floor(Math.random() * 220);
+      document.getElementById("onlineCount").innerText = `Онлайн: ${count} гравців`;
+      document.getElementById("utcTime").innerText = `UTC: ${new Date().toISOString().slice(11, 19)}`;
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("scroll", () => {
+      const button = document.getElementById("backToTop");
+      if (window.scrollY > 260) {
+        button.classList.add("visible");
+      } else {
+        button.classList.remove("visible");
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      showSection("home");
+      updateStatus();
+      setInterval(updateStatus, 1000);
+    });
   </script>
 </body>
 </html>
